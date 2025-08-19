@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script>
+    const serviceWorkerVersion = '{{flutter_service_worker_version}}';
+  </script>
+
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="description" content="Gigabyte - Интернет провайдер">
+
+  <!-- iOS meta & viewport - УЛУЧШЕНО -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gigabyte">
+
+  <!-- Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#0175C2">
+  <meta name="msapplication-navbutton-color" content="#0175C2">
+
+  <title>Gigabyte</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- 🔌 Сетевые подсказки: ускоряем шрифты/скрипты -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.gstatic.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
+
+  <!-- 🧠 Автовыбор рендерера: iOS => html, иначе canvaskit -->
+  <script>
+    (function() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const m = document.createElement('meta');
+      m.name = 'flutter-web-renderer';
+      m.content = isIOS ? 'html' : 'canvaskit';
+      document.head.appendChild(m);
+
+      // Для canvaskit заранее подгрузим wasm (ускоряет первый рендер на не‑iOS)
+      if (!isIOS) {
+        const l = document.createElement('link');
+        l.rel = 'preload';
+        l.as = 'fetch';
+        l.href = 'canvaskit/canvaskit.wasm';
+        l.type = 'application/wasm';
+        l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      }
+    })();
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      
+      /* iOS оптимизации */
+      -webkit-overflow-scrolling: touch;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      
+      /* Отключаем зум на двойное касание */
+      touch-action: manipulation;
+      
+      /* Фиксируем проблемы с высотой на iOS */
+      position: fixed;
+      width: 100%;
+    }
+    
+    @media screen and (max-width: 480px) {
+      html, body {
+        height: 100vh;
+        height: -webkit-fill-available;
+      }
+    }
+    
+    /* НОВОЕ: Splash screen для устранения белого экрана */
+    #loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0175C2 0%, #0056b3 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.5s ease-out;
+    }
+    
+    #loading.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .loading-logo {
+      width: 80px;
+      height: 80px;
+      background: white;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    
+    .loading-text {
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    
+    .loading-spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Исправляем проблемы с input на iOS */
+    input, textarea, select {
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+      
+      /* Предотвращаем зум при фокусе */
+      font-size: 16px !important;
+      
+      /* Отключаем автокоррекцию */
+      autocomplete: off;
+      autocorrect: off;
+      autocapitalize: off;
+      spellcheck: false;
+    }
+    
+    /* Отключаем выделение текста во всем приложении кроме полей ввода */
+    * {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    
+    noscript { 
+      position: fixed; 
+      inset: 0; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-family: system-ui, sans-serif; 
+    }
+  </style>
+</head>
+<body>
+  <!-- НОВОЕ: Splash screen -->
+  <div id="loading">
+    <div class="loading-logo">
+      <span style="font-size: 32px; font-weight: bold; color: #0175C2;">G</span>
+    </div>
+    <div class="loading-text">Gigabyte</div>
+    <div class="loading-spinner"></div>
+  </div>
+
+  <noscript>Для работы приложения включите JavaScript.</noscript>
+
+  <!-- Загружаем Flutter напрямую -->
+  <script src="flutter.js" defer></script>
+
+  <script>
+    // НОВОЕ: Инициализация Flutter для версии 3.32.8
+    window.addEventListener('load', function() {
+      _flutter.loader.loadEntrypoint({
+        serviceWorker: {
+          serviceWorkerVersion: serviceWorkerVersion,
+        },
+        onEntrypointLoaded: function(engineInitializer) {
+          engineInitializer.initializeEngine().then(function(appRunner) {
+            // Скрываем splash screen после загрузки первого фрейма
+            const loading = document.getElementById('loading');
+            if (loading) {
+              loading.classList.add('hide');
+              setTimeout(() => loading.remove(), 500);
+            }
+            
+            // Запускаем приложение
+            appRunner.runApp();
+          });
+        }
+      });
+    });
+
+    // НОВОЕ: Скрываем splash screen после загрузки Flutter
+    window.addEventListener('flutter-first-frame', function() {
+      const loading = document.getElementById('loading');
+      if (loading) {
+        loading.classList.add('hide');
+        setTimeout(() => loading.remove(), 500);
+      }
+    });
+
+    // Таймаут на случай если событие не сработает
+    setTimeout(function() {
+      const loading = document.getElementById('loading');
+      if (loading && !loading.classList.contains('hide')) {
+        loading.classList.add('hide');
+        setTimeout(() => loading.remove(), 500);
+      }
+    }, 10000);
+
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+
+      var v = (typeof serviceWorkerVersion !== 'undefined' && serviceWorkerVersion) ? serviceWorkerVersion : null;
+      var swUrl = '/flutter_service_worker.js' + (v ? ('?v=' + encodeURIComponent(v)) : '');
+
+      var hadController = !!navigator.serviceWorker.controller;
+
+      navigator.serviceWorker.register(swUrl).then(function (reg) {
+        if (reg.waiting) {
+          reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        }
+
+        reg.addEventListener('updatefound', function () {
+          var newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener('statechange', function () {
+            if (newWorker.state === 'installed' && reg.waiting) {
+              reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+            }
+          });
+        });
+      }).catch(function (e) {
+        console.warn('SW register failed:', e);
+      });
+
+      var reloadedKey = 'sw-reloaded-once';
+      var alreadyReloaded = sessionStorage.getItem(reloadedKey) === '1';
+
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || alreadyReloaded) return;
+        sessionStorage.setItem(reloadedKey, '1');
+        setTimeout(function () {
+          window.location.reload();
+        }, 150);
+      });
+    })();
+  </script>
+</body>
+</html>

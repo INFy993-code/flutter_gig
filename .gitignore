@@ -1,0 +1,69 @@
+# Dart/Pub
+.dart_tool/
+.packages
+.pub/
+build/
+# Android
+android/.gradle/
+android/.idea/
+android/.settings/
+android/build/
+android/app/build/
+*.iml
+*.apk
+*.aab
+*.jks
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/build/
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/.generated/
+Runner.xcworkspace/
+DerivedData/
+*.xcuserstate
+
+# Web
+web/.dart_tool/
+web/build/
+
+# Windows
+windows/runner/Debug/
+windows/runner/Release/
+windows/runner/profile/
+windows/build/
+windows/.dart_tool/
+
+# Linux
+linux/flutter/ephemeral/
+linux/build/
+linux/.dart_tool/
+
+# MacOS
+macos/Pods/
+macos/.symlinks/
+macos/build/
+macos/Flutter/ephemeral/
+macos/.dart_tool/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# Others
+*.log
+*.tmp
+*.lock
+*.DS_Store
+*.sublime-workspace
+*.sublime-project
+
+# Flutter specific
+.flutter-plugins
+.flutter-plugins-dependencies
+.flutter-versions
+.flutter-setup
+pubspec.lock

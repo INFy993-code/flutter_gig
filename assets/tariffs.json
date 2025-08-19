@@ -1,0 +1,84 @@
+[
+    {
+        "id": "standard",
+        "name": "Стандарт",
+        "price": 1000,
+        "period": "месяц",
+        "speed": "до 300 Мбит/с",
+        "turbo_speed": "до 1000 Мбит/с",
+        "unlimited": true,
+        "promised_payment": true,
+        "pause_free": true,
+        "support_free": true,
+        "tv_package": "Старт TV",
+        "tv_channels": 102,
+        "tv_devices": 3,
+        "description": [
+            "Безлимитный пакет",
+            "Услуга 'Обещанный платеж'",
+            "Приостановка услуги — бесплатно",
+            "Сервисное обслуживание: бесплатно"
+        ]
+    },
+    {
+        "id": "premium",
+        "name": "Премиум",
+        "price": 1200,
+        "period": "месяц",
+        "speed": "до 500 Мбит/с",
+        "turbo_speed": "до 1000 Мбит/с",
+        "unlimited": true,
+        "promised_payment": true,
+        "pause_free": true,
+        "support_free": true,
+        "tv_package": "Старт TV",
+        "tv_channels": 102,
+        "tv_devices": 5,
+        "description": [
+            "Безлимитный пакет",
+            "Услуга 'Обещанный платеж'",
+            "Приостановка услуги — бесплатно",
+            "Сервисное обслуживание: бесплатно"
+        ]
+    },
+    {
+        "id": "ultra",
+        "name": "ULTRA",
+        "price": 1600,
+        "period": "месяц",
+        "speed": "до 1000 Мбит/с",
+        "unlimited": true,
+        "promised_payment": true,
+        "pause_free": true,
+        "support_free": true,
+        "tv_package": "Старт TV",
+        "tv_channels": 102,
+        "tv_devices": 5,
+        "description": [
+            "Безлимитный пакет",
+            "Услуга 'Обещанный платеж'",
+            "Приостановка услуги — бесплатно",
+            "Сервисное обслуживание: бесплатно"
+        ]
+    },
+    {
+        "id": "ultra_tv",
+        "name": "ULTRA + Премиум TV",
+        "price": 1800,
+        "period": "месяц",
+        "speed": "до 1000 Мбит/с",
+        "unlimited": true,
+        "promised_payment": true,
+        "pause_free": true,
+        "support_free": true,
+        "tv_package": "Премиум HDTV",
+        "tv_channels": 132,
+        "tv_devices": 7,
+        "description": [
+            "Безлимитный пакет",
+            "Услуга 'Обещанный платеж'",
+            "Приостановка услуги — бесплатно",
+            "Сервисное обслуживание: бесплатно"
+        ]
+    }
+]

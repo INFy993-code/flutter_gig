@@ -1,0 +1,62 @@
+[
+    {
+        "id": "start",
+        "name": "Старт TV",
+        "price": 0,
+        "channels": 103,
+        "hd": false,
+        "premium": false,
+        "tv1000": false,
+        "vip": false,
+        "features": [
+            "Цифровое телевидение",
+            "Возможность просмотра GigabyteTV на различных устройствах"
+        ]
+    },
+    {
+        "id": "basic",
+        "name": "Базовый TV",
+        "price": 150,
+        "channels": 128,
+        "hd": true,
+        "premium": false,
+        "tv1000": false,
+        "vip": false,
+        "features": [
+            "Цифровое телевидение в HD качестве",
+            "Возможность просмотра GigabyteTV на различных устройствах"
+        ]
+    },
+    {
+        "id": "premium",
+        "name": "Премиум HDTV",
+        "price": 200,
+        "channels": 138,
+        "hd": true,
+        "premium": true,
+        "tv1000": false,
+        "vip": false,
+        "features": [
+            "Цифровое телевидение в HD качестве",
+            "Возможность просмотра GigabyteTV на различных устройствах",
+            "Премиальные телеканалы"
+        ]
+    },
+    {
+        "id": "tv1000vip",
+        "name": "TV1000 VIP",
+        "price": 350,
+        "channels": 148,
+        "hd": true,
+        "premium": true,
+        "tv1000": true,
+        "vip": true,
+        "features": [
+            "Цифровое телевидение в HD качестве",
+            "Возможность просмотра GigabyteTV на различных устройствах",
+            "Пакет телеканалов \"TV1000\"",
+            "Пакет телеканалов \"VIP\"",
+            "Премиальные телеканалы"
+        ]
+    }
+]

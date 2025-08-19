@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "514910910347",
+    "project_id": "gigabyte-flutter",
+    "storage_bucket": "gigabyte-flutter.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:514910910347:android:0ff353eade83e8ce49218e",
+        "android_client_info": {
+          "package_name": "com.infy93.gigabyte"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSrU2KJ5bBktvET57NI7IlFD-HdtvrPPg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
